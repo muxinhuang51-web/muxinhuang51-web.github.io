@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const resumeUrl = "/resume/muxin_cv.pdf";
+const latexUrl = "/resume/muxin_cv_latex.zip";
 ---
 
 <BaseLayout title="简历 - 山止川行" description="黄慕鑫的个人简历。">
@@ -11,7 +12,10 @@ const resumeUrl = "/resume/muxin_cv.pdf";
         <p class="intro-label">RESUME</p>
         <h1>个人简历</h1>
       </div>
-      <a class="download-link" href={resumeUrl} download>下载 PDF</a>
+      <div class="resume-downloads">
+        <a class="download-link" href={latexUrl} download>LaTeX 源码</a>
+        <a class="download-link" href={resumeUrl} download>下载 PDF</a>
+      </div>
     </header>
 
     <iframe

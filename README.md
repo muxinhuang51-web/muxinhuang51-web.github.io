@@ -83,6 +83,8 @@ link: /notes/my-post/
 
 将新的 PDF 覆盖到 `public/resume/muxin_cv.pdf`。简历页面代码在 `src/pages/resume/index.astro`，访问地址是 `/resume/`。如需修改 PDF 文件名，请同时更新该页面中的 `resumeUrl`。
 
+LaTeX 源文件与头像保存在 `public/resume/latex/`。修改 `resume.tex` 后，在该目录使用 XeLaTeX 编译，将生成的 PDF 更新到 `public/resume/muxin_cv.pdf`，并重新打包该目录为 `public/resume/muxin_cv_latex.zip`。简历页同时提供 PDF 和 LaTeX 源码包下载。
+
 ### 修改样式
 
 编辑 `src/styles/global.css`。这里包含颜色、间距、字体、文章列表、时间线和移动端适配。

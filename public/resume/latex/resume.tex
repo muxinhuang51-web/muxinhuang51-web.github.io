@@ -2,9 +2,10 @@
 % 编译方式：在当前目录运行 xelatex resume.tex。
 % Overleaf：上传本文件与 avatar.jpeg，并将编译器设置为 XeLaTeX。
 % 原文未提供教育起止时间与蒙特卡罗基金实习时间，此处保留为空。
-\documentclass[UTF8,a4paper,10pt]{ctexart}
+% 训练与评测表述为定性草稿；SFT 轨迹细节、RL 反馈链路待本人核实。
+\documentclass[UTF8,a4paper,11pt]{ctexart}
 
-\usepackage[top=13mm,bottom=13mm,left=17mm,right=17mm]{geometry}
+\usepackage[top=13mm,bottom=15mm,left=17mm,right=17mm]{geometry}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{tabularx}
@@ -20,12 +21,12 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \setlength{\tabcolsep}{0pt}
-\linespread{1.08}
+\linespread{1.14}
 \setlist[itemize]{
   leftmargin=1.35em,
   label=\textbullet,
-  itemsep=2pt,
-  topsep=3pt,
+  itemsep=3pt,
+  topsep=4pt,
   parsep=0pt,
   partopsep=0pt
 }
@@ -33,7 +34,7 @@
 \titleformat{\section}
   {\large\bfseries\color{accent}}{}{0em}{}
   [\vspace{-4pt}\color{accent}\titlerule]
-\titlespacing*{\section}{0pt}{9pt}{5pt}
+\titlespacing*{\section}{0pt}{11pt}{6pt}
 
 % 参数：单位、日期、职位或专业。
 \newcommand{\resumeentry}[3]{%
@@ -53,6 +54,8 @@
   邮箱：\href{mailto:hmx421083@stu.xjtu.edu.cn}{hmx421083@stu.xjtu.edu.cn}\par
   \vspace{3pt}
   个人主页：\href{https://muxinhuang51-web.github.io/}{muxinhuang51-web.github.io}
+  \par\vspace{5pt}
+  {\small\color{accent}\raggedright 研究方向：Code Agent 的后训练与 Harness 设计 / 机器学习与量化交易 / \mbox{Trading Agent 的评测与 Harness 设计}\par}
 \end{minipage}\hfill
 \begin{minipage}[c]{0.16\textwidth}
   \raggedleft
@@ -69,33 +72,35 @@
 
 \section{科研经历}
 
-\resumeentry{浙江大学 ACES 实验室}{2026.08.15}{科研助理（RA）\quad Code Agent / 推荐算法科研}
+\resumeentry{浙江大学 ACES 实验室}{2026.08.15}{科研助理（RA）\quad Code Agent 后训练与评测 / 推荐算法}
 \begin{itemize}
-  \item 参与面向反编译与跨架构迁移的 \textbf{Code Agent} 执行框架（Harness）设计与后训练；基于高性能代码仓库构建任务数据集与测试集，设计高效的智能体执行循环并搭建后训练环境，支持复杂任务的多轮求解、自动化验证与持续优化。
+  \item \textbf{训练数据与评测基准：}面向反编译与跨架构迁移任务，基于高性能代码仓库构建任务数据集与测试集，将代码任务、执行环境与自动化验证衔接，为模型后训练与效果评估提供任务基础。
+  \item \textbf{Agentic SFT：}参与多轮任务轨迹构建与后训练准备，将任务指令、工具交互、执行反馈及验证结果组织为监督样本，支持模型学习工具使用、结果验证与错误修正，衔接智能体执行过程与监督训练。
+  \item \textbf{RL 训练环境：}参与 Code Agent 执行框架（Harness）与高效交互循环设计，搭建后训练环境，贯通任务执行、环境反馈与自动验证，为多轮交互训练提供可重复运行的任务环境与验证信号。
+  \item \textbf{评测与阶段成果：}基于测试集评估任务完成情况与输出正确性，支持复杂任务的多轮求解和自动化验证，形成任务数据构建、训练环境运行与结果评测的闭环，支撑模型持续迭代。
   \item 参与\textbf{联邦推荐系统投毒攻击防御}研究，相关成果形成 WWW 会议论文 1 篇（第三作者，在投）。
 \end{itemize}
 
 \vspace{3pt}
-\resumeentry{西安交通大学数统学院}{2025.12--2026.07}{量化科研实习生}
+\resumeentry{西安交通大学数统学院}{2025.12--2026.07}{量化科研实习生\quad Trade Agent / 时序模型训练与评测}
 \begin{itemize}
-  \item 开发 \textbf{Trade Agent}，借鉴 Code Agent 的设计思路，探索智能体在量化研究与交易流程自动化中的应用；设计验证机制与评测基准（Benchmark），用于模型训练与评估。
-  \item 研读并复现 Kronos 等前沿论文中的机器学习模型，将模型接入完整量化交易流程，开展策略设计与回测验证；探索 GNN、Transformer 等架构在金融市场中的迁移应用。
+  \item \textbf{训练与评测环境：}开发 Trade Agent，将 Code Agent 的多轮执行与验证思路迁移至量化投研流程，设计验证机制（Verifier）与评测基准（Benchmark），为模型训练、策略评估和智能体迭代提供统一的验证入口。
+  \item \textbf{模型复现与实验验证：}研读并复现 Kronos 等前沿时序模型，探索 GNN、Transformer 在金融市场中的迁移应用；将模型接入完整交易流程，通过策略设计与历史回测验证建模效果，贯通模型输出与策略表现评估。
 \end{itemize}
 
 \section{工作经历}
 
 \resumeentry{蒙特卡罗基金}{}{量化研究实习生}
 \begin{itemize}
-  \item 将前沿机器学习架构与真实量化投研流程结合，构建\textbf{端到端时序量化交易模型}，覆盖数据序列均匀化、特征与样本标注、机器学习建模及策略回测，开展全流程联合优化。
-  \item 优化特征工程与奖励函数设计，在历史回测中纳入因果约束、中途退出等实际交易情形，提高回测对真实交易场景的还原程度；回测表现显著优于指数基线。
+  \item \textbf{端到端训练：}结合前沿机器学习架构与真实投研流程，构建端到端时序量化交易模型，覆盖数据序列均匀化、特征与样本标注、机器学习建模及回测，联合优化特征工程与奖励函数。
+  \item \textbf{场景评测与结果：}将因果约束、中途退出等交易情形纳入历史回测，使评测覆盖模型预测与实际交易执行，提升回测对真实场景的还原程度；策略回测表现显著优于指数基线。
 \end{itemize}
 
 \vspace{3pt}
-\resumeentry{未定义文化技术有限公司}{2026.07.01--2026.09.08}{Infra 工程师\quad Startup}
+\resumeentry{未定义文化技术有限公司}{2026.07.01--2026.09.08}{Infra 工程师\quad 模型推理与并发服务}
 \begin{itemize}
-  \item 针对 MiniCPM 4.5 原生 PyTorch 框架仅支持单请求串行执行，以及 vLLM-Omni 流式推理中存在的碎字、重复字符、会话抢答与结果串扰等问题，改造模型推理服务链路。
-  \item 为各会话独立维护输入 Token、生成位置、采样参数、停止条件与流式输出状态，避免并发请求之间相互干扰，保障多会话生成过程的独立性。
-  \item 实现\textbf{动态批处理}，根据会话状态持续完成请求入批、退出及 Batch 重组；实现基于 \textbf{KV Page 的分页式 KV Cache 管理}，最终使原生框架具备单卡多会话并发与稳定流式输出能力。
+  \item \textbf{推理调度：}针对 MiniCPM 4.5 原生 PyTorch 框架仅支持单请求串行执行的问题，实现动态批处理，根据会话状态完成请求入批、退出与 Batch 重组，支持单卡多会话并发。
+  \item \textbf{缓存与输出稳定性：}实现基于 KV Page 的分页式 KV Cache 管理，独立维护各会话的输入 Token、生成位置、采样参数与停止条件，完善流式输出管理，解决碎字、重复字符、会话抢答与结果串扰。
 \end{itemize}
 
 \end{document}

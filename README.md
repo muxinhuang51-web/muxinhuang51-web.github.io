@@ -81,9 +81,15 @@ link: /notes/my-post/
 
 ### 修改简历
 
-将新的 PDF 覆盖到 `public/resume/muxin_cv.pdf`。简历页面代码在 `src/pages/resume/index.astro`，访问地址是 `/resume/`。如需修改 PDF 文件名，请同时更新该页面中的 `resumeUrl`。
+简历只保留一套最新版本，页面预览、PDF 下载和 LaTeX 源码包应保持一致：
 
-LaTeX 源文件与头像保存在 `public/resume/latex/`。修改 `resume.tex` 后，在该目录使用 XeLaTeX 编译，将生成的 PDF 更新到 `public/resume/muxin_cv.pdf`，并重新打包该目录为 `public/resume/muxin_cv_latex.zip`。简历页同时提供 PDF 和 LaTeX 源码包下载。
+- `public/resume/muxin_cv.pdf`：当前简历 PDF。
+- `public/resume/latex/resume.tex` 与 `avatar.jpeg`：对应的 LaTeX 源文件和头像。
+- `public/resume/muxin_cv_latex.zip`：仅包含上述源文件和头像的下载包。
+
+修改 `resume.tex` 后，使用 XeLaTeX 在临时目录编译，将 PDF 覆盖到 `public/resume/muxin_cv.pdf`，再更新源码包。旧版、预览图片和编译中间文件不保留在简历目录中，`output/` 已加入 Git 忽略规则。
+
+简历页面代码在 `src/pages/resume/index.astro`，访问地址是 `/resume/`。页面预览和下载使用固定文件地址，更新文件即可生效。
 
 ### 修改样式
 

@@ -98,6 +98,12 @@ code { padding: 2px 5px; background: #f5f5f4; font-family: ui-monospace, SFMono-
 .prose th { font-weight: 600; }
 .prose .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 0.25em 0; }
 .prose img { display: block; max-width: 100%; height: auto; margin: 2em auto; }
+.prose .article-highlight { margin: 2.5em 0; padding: clamp(20px, 4vw, 32px); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: #f5efe5; }
+.prose .article-highlight > p:first-child { margin-bottom: 1em; color: var(--muted); font-size: 0.88em; }
+.prose .article-highlight blockquote { margin: 0 0 1.5em; color: var(--text); font-size: 1.06em; line-height: 1.9; }
+.prose .article-highlight blockquote p:last-child { margin-bottom: 0; color: var(--accent); font-weight: 600; }
+.prose .article-highlight strong { color: var(--text); font-weight: 700; }
+.prose .article-highlight > p:last-child { margin-bottom: 0; color: var(--accent); font-weight: 600; }
 .resume-main { padding: 64px 0 96px; }
 .resume-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
 .resume-heading h1 { margin: 0; font-size: clamp(34px, 6vw, 52px); line-height: 1.3; letter-spacing: 0.02em; }
